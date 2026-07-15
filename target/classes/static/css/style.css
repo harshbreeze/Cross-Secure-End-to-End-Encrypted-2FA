@@ -1,0 +1,30 @@
+body {
+  background-color: #31abd7;
+}
+
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  border: none;
+  border-radius: 14px;
+}
+
+.entry-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.totp-code {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}

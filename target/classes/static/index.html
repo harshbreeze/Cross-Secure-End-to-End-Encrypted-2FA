@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Vault</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-light bg-white border-bottom">
+    <div class="container">
+      <span class="navbar-brand mb-0 h1" id="brand">GateKeep</span>
+      <div>
+        <span id="username-label" class="text-muted me-3"></span>
+        <button id="logout-btn" class="btn btn-outline-secondary btn-sm">Log out</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4" style="max-width: 720px;">
+
+    <!-- Vault unlock gate -->
+    <div id="unlock-section" class="card shadow-sm mb-4 d-none">
+      <div class="card-body p-4">
+        <h2 class="h5 mb-2" id="unlock-title">Unlock your vault</h2>
+        <p class="text-muted small" id="unlock-help">
+          Enter your vault passphrase. It never leaves your browser.
+        </p>
+        <div id="unlock-alert" class="alert alert-danger d-none"></div>
+        <form id="unlock-form" class="d-flex gap-2">
+          <input type="password" id="passphrase-input" class="form-control" placeholder="Vault passphrase" required autocomplete="off">
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Unlocked vault -->
+    <div id="vault-section" class="d-none">
+      <div class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="h5 mb-3">Add an account</h2>
+          <div id="add-alert" class="alert alert-danger d-none"></div>
+          <form id="add-form" class="row g-2">
+            <div class="col-12 col-sm-5">
+              <input type="text" id="entry-label" class="form-control" placeholder="Label (e.g. GitHub)" required maxlength="128">
+            </div>
+            <div class="col-12 col-sm-5">
+              <input type="text" id="entry-secret" class="form-control" placeholder="Base32 secret key" required>
+            </div>
+            <div class="col-12 col-sm-2">
+              <button type="submit" class="btn btn-primary w-100">Add</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="entries" class="d-flex flex-column gap-2"></div>
+      <p id="empty-state" class="text-muted text-center py-5 d-none">No entries yet. Add your first account above.</p>
+    </div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+  <script src="/js/crypto-utils.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
